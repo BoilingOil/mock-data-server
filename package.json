@@ -1,0 +1,19 @@
+{
+  "name": "backend_playground",
+  "version": "1.0.0",
+  "description": "Mock backend generator from OpenAPI specs for mobile development",
+  "scripts": {
+    "generate": "node generate-data.js",
+    "server": "json-server db.json --port 3000",
+    "dev": "npm run generate && npm run server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "js-yaml": "^4.1.1",
+    "json-server": "^1.0.0-beta.3"
+  }
+}

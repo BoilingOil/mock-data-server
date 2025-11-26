@@ -1,0 +1,452 @@
+openapi: 3.0.0
+info:
+  title: Cyberpunk Red Character Creator API
+  version: 1.0.0
+  description: API for creating and managing Cyberpunk Red characters
+
+paths:
+  /characters:
+    get:
+      summary: Get all characters
+      responses:
+        '200':
+          description: List of characters
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Character'
+    post:
+      summary: Create a character
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Character'
+      responses:
+        '201':
+          description: Character created
+
+  /characters/{id}:
+    get:
+      summary: Get character by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Character details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Character'
+    put:
+      summary: Update character
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Character'
+      responses:
+        '200':
+          description: Character updated
+    delete:
+      summary: Delete character
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Character deleted
+
+  /roles:
+    get:
+      summary: Get all available roles
+      responses:
+        '200':
+          description: List of roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+
+  /lifepaths:
+    get:
+      summary: Get all lifepath options
+      responses:
+        '200':
+          description: List of lifepath options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Lifepath'
+
+  /skills:
+    get:
+      summary: Get all available skills
+      responses:
+        '200':
+          description: List of skills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Skill'
+
+  /weapons:
+    get:
+      summary: Get all weapons
+      responses:
+        '200':
+          description: List of weapons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Weapon'
+
+  /cyberware:
+    get:
+      summary: Get all cyberware
+      responses:
+        '200':
+          description: List of cyberware
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cyberware'
+
+components:
+  schemas:
+    Character:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Johnny Silverhand
+        role:
+          type: string
+          enum: [Rockerboy, Solo, Netrunner, Tech, Medtech, Media, Exec, Lawman, Fixer, Nomad]
+          example: Rockerboy
+        stats:
+          $ref: '#/components/schemas/Stats'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/CharacterSkill'
+        lifepath:
+          $ref: '#/components/schemas/CharacterLifepath'
+        gear:
+          $ref: '#/components/schemas/Gear'
+        cyberware:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cyberware'
+        eurobucks:
+          type: integer
+          example: 2550
+        reputation:
+          type: integer
+          example: 7
+        humanity:
+          type: integer
+          example: 45
+        maxHumanity:
+          type: integer
+          example: 60
+
+    Stats:
+      type: object
+      properties:
+        intelligence:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 6
+        reflexes:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 7
+        dexterity:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 6
+        technique:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 5
+        cool:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 8
+        willpower:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 7
+        luck:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 4
+        movement:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 5
+        body:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 6
+        empathy:
+          type: integer
+          minimum: 2
+          maximum: 8
+          example: 5
+
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          enum: [Rockerboy, Solo, Netrunner, Tech, Medtech, Media, Exec, Lawman, Fixer, Nomad]
+          example: Rockerboy
+        description:
+          type: string
+          example: Rebel rockers who use music and art to fight authority
+        roleAbility:
+          type: string
+          example: Charismatic Impact
+        roleAbilityDescription:
+          type: string
+          example: Ability to influence and sway people through performance
+
+    Skill:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          enum: [Handgun, Rifle, Melee, Brawling, Evasion, Athletics, Stealth, Awareness, Tracking, Education, Science, Business, Drive, Piloting, Persuasion, Acting, Streetwise]
+          example: Handgun
+        category:
+          type: string
+          enum: [Combat, Awareness, Body, Control, Education, Fighting, Performance, Ranged, Social, Technique]
+          example: Combat
+        linkedStat:
+          type: string
+          example: Reflexes
+        description:
+          type: string
+          example: Skill with pistols and revolvers
+
+    CharacterSkill:
+      type: object
+      properties:
+        skillId:
+          type: integer
+          example: 1
+        skillName:
+          type: string
+          enum: [Handgun, Rifle, Melee, Brawling, Evasion, Athletics, Stealth, Awareness, Tracking, Education, Science, Business, Drive, Piloting, Persuasion, Acting, Streetwise]
+          example: Handgun
+        level:
+          type: integer
+          minimum: 0
+          maximum: 10
+          example: 4
+
+    Lifepath:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        category:
+          type: string
+          enum: [CulturalOrigin, Personality, ClothingStyle, Hairstyle, AffectationValue, MotivationValue, FamilyBackground, Environment, FamilyCrisis, Friends, Enemies, RomanticLife, LifeGoals]
+          example: CulturalOrigin
+        option:
+          type: string
+          example: North American
+        description:
+          type: string
+          example: You were born and raised in North America
+
+    CharacterLifepath:
+      type: object
+      properties:
+        culturalOrigin:
+          type: string
+          enum: [North American, South/Central American, Western European, Eastern European, Middle Eastern/North African, Sub-Saharan African, South Asian, Southeast Asian/Pacific Islander, East Asian, Oceania/Australian]
+          example: North American
+        personality:
+          type: string
+          enum: [Shy & Secretive, Rebellious & anti-authority, Arrogant & proud, Moody & rash, Picky & fussy, Stable & serious, Silly & fluff-headed, Sneaky & deceptive, Intellectual & detached, Friendly & outgoing]
+          example: Rebellious and anti-authority
+        clothingStyle:
+          type: string
+          enum: [Generic Chic, Leisurewear, Urban Flash, Businesswear, High Fashion, Bohemian, Bag Lady Chic, Gang Colors, Nomad Leathers, Asia Pop]
+          example: Leisurewear
+        hairstyle:
+          type: string
+          enum: [Mohawk, Long & Ratty, Short & Spiked, Wild & All Over, Bald, Striped, Tinted, Neat Short, Short Curled, Long Straight]
+          example: Mohawk
+        affectation:
+          type: string
+          example: Wears mirrored sunglasses constantly
+        motivationValue:
+          type: string
+          enum: [Money, Honor, Thrills, Revenge, Love, Justice, Power, Knowledge, Family, Survival]
+          example: Honesty
+        familyBackground:
+          type: string
+          enum: [Corporate, Nomad, Street, Wealthy, Average, Poor]
+          example: Corporate
+        environment:
+          type: string
+          enum: [On the Street, In a Corporate Zone, In a Combat Zone, In the Reclaimed Lands, In the Nomad Nations]
+          example: On the Street
+        familyCrisis:
+          type: string
+          example: Family betrayed by friends
+        friends:
+          type: array
+          items:
+            type: string
+          example: ["Old Nomad buddy", "Former gang member"]
+        enemies:
+          type: array
+          items:
+            type: string
+          example: ["Corrupt Corporate executive"]
+        romanticLife:
+          type: string
+          example: Tragic love affair
+        lifeGoal:
+          type: string
+          example: Destroy a corrupt corporation
+
+    Weapon:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          enum: [Light Pistol, Medium Pistol, Heavy Pistol, Very Heavy Pistol, SMG, Heavy SMG, Assault Rifle, Sniper Rifle, Shotgun, Grenade Launcher, Knife, Sword, Club, Katana]
+          example: Heavy Pistol
+        type:
+          type: string
+          enum: [Melee, Pistol, SMG, Shotgun, AssaultRifle, SniperRifle, Heavy, Exotic]
+          example: Pistol
+        damage:
+          type: string
+          example: 3d6
+        rof:
+          type: integer
+          example: 2
+          description: Rate of fire
+        handsRequired:
+          type: integer
+          example: 1
+        concealable:
+          type: boolean
+          example: true
+        cost:
+          type: integer
+          example: 500
+        description:
+          type: string
+          example: A powerful handgun for close combat
+
+    Cyberware:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          enum: [Cyberoptic, Cyberaudio Suite, Neural Link, Interface Plugs, Cyberlimb Arm, Cyberlimb Leg, Subdermal Armor, Sandevistan, Kerenzikov, Lynx Paws, Skin Weave, Pain Editor, Gills]
+          example: Cyberoptic
+        type:
+          type: string
+          enum: [Fashionware, Neuralware, Cyberoptics, Cyberaudio, InternalBodyCyberware, ExternalBodyCyberware, Cyberlimbs, Borgware]
+          example: Cyberoptics
+        humanityCost:
+          type: integer
+          example: 7
+        description:
+          type: string
+          example: Artificial eye with various enhancement options
+        cost:
+          type: integer
+          example: 500
+        installationType:
+          type: string
+          enum: [Mall, MedicalCenter, Hospital]
+          example: MedicalCenter
+
+    Gear:
+      type: object
+      properties:
+        weapons:
+          type: array
+          items:
+            type: integer
+          example: [1, 3]
+          description: Array of weapon IDs
+        armor:
+          type: object
+          properties:
+            name:
+              type: string
+              example: Light Armorjack
+            sp:
+              type: integer
+              example: 11
+              description: Stopping Power
+            penalty:
+              type: integer
+              example: 0
+        equipment:
+          type: array
+          items:
+            type: string
+          example: ["Agent (smartphone)", "Medtech Bag", "Carryall"]

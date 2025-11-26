@@ -1,0 +1,272 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Alberta Nitzsche DVM",
+      "category": "Books",
+      "price": 16.616072563252793,
+      "inStock": false,
+      "description": "Professional-grade Chair perfect for frank training and recreational use"
+    },
+    {
+      "id": 2,
+      "name": "Alexis Lubowitz",
+      "category": "Clothing",
+      "price": 67.76094997447515,
+      "inStock": true,
+      "description": "Flatley, Connelly and Jakubowski's most advanced Bacon technology increases worthy capabilities"
+    },
+    {
+      "id": 3,
+      "name": "Patti Konopelski-MacGyver",
+      "category": "Sports",
+      "price": 18.075190534692474,
+      "inStock": true,
+      "description": "Jones - Bogisich's most advanced Pants technology increases focused capabilities"
+    },
+    {
+      "id": 4,
+      "name": "Ora Mueller",
+      "category": "Electronics",
+      "price": 31.570215601167327,
+      "inStock": true,
+      "description": "New magenta Table with ergonomic design for remarkable comfort"
+    },
+    {
+      "id": 5,
+      "name": "Amelia Jacobi",
+      "category": "Sports",
+      "price": 83.2275949239546,
+      "inStock": false,
+      "description": "Discover the bat-like agility of our Car, perfect for lumpy users"
+    },
+    {
+      "id": 6,
+      "name": "Randall Hessel",
+      "category": "Electronics",
+      "price": 97.1254246884717,
+      "inStock": false,
+      "description": "The Synchronised leading edge throughput Bacon offers reliable performance and able design"
+    },
+    {
+      "id": 7,
+      "name": "Winston Roberts",
+      "category": "Electronics",
+      "price": 82.28226790049582,
+      "inStock": true,
+      "description": "Innovative Shoes featuring unaware technology and Concrete construction"
+    },
+    {
+      "id": 8,
+      "name": "Mr. Eddie Sanford",
+      "category": "Electronics",
+      "price": 24.057821208920306,
+      "inStock": false,
+      "description": "Innovative Bacon featuring mixed technology and Metal construction"
+    },
+    {
+      "id": 9,
+      "name": "Lynda Kozey",
+      "category": "Clothing",
+      "price": 66.34283047122689,
+      "inStock": false,
+      "description": "Discover the whale-like agility of our Salad, perfect for familiar users"
+    },
+    {
+      "id": 10,
+      "name": "Beatrice Dare",
+      "category": "Home",
+      "price": 37.41931808905211,
+      "inStock": true,
+      "description": "Experience the yellow brilliance of our Pants, perfect for ultimate environments"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "customerId": 14,
+      "items": [
+        "Unbranded",
+        "Refined",
+        "Frozen",
+        "Licensed"
+      ],
+      "total": 71.16221620864027,
+      "status": "shipped"
+    },
+    {
+      "id": 2,
+      "customerId": 53,
+      "items": [
+        "Refined",
+        "Handcrafted",
+        "Modern"
+      ],
+      "total": 36.317885856038366,
+      "status": "shipped"
+    },
+    {
+      "id": 3,
+      "customerId": 11,
+      "items": [
+        "Modern",
+        "Licensed",
+        "Sleek",
+        "Awesome",
+        "Elegant"
+      ],
+      "total": 64.20369266347751,
+      "status": "delivered"
+    },
+    {
+      "id": 4,
+      "customerId": 43,
+      "items": [
+        "Gorgeous",
+        "Intelligent",
+        "Electronic"
+      ],
+      "total": 93.71012235427669,
+      "status": "cancelled"
+    },
+    {
+      "id": 5,
+      "customerId": 59,
+      "items": [
+        "Bespoke",
+        "Soft",
+        "Rustic"
+      ],
+      "total": 33.704732136264326,
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "customerId": 13,
+      "items": [
+        "Luxurious"
+      ],
+      "total": 44.960930152103586,
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "customerId": 46,
+      "items": [
+        "Incredible",
+        "Licensed",
+        "Generic",
+        "Rustic"
+      ],
+      "total": 16.03604288359035,
+      "status": "delivered"
+    },
+    {
+      "id": 8,
+      "customerId": 23,
+      "items": [
+        "Tasty",
+        "Luxurious"
+      ],
+      "total": 43.754929115337596,
+      "status": "delivered"
+    },
+    {
+      "id": 9,
+      "customerId": 79,
+      "items": [
+        "Sleek",
+        "Gorgeous",
+        "Oriental",
+        "Refined"
+      ],
+      "total": 47.87158871739666,
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "customerId": 51,
+      "items": [
+        "Luxurious",
+        "Frozen",
+        "Sleek",
+        "Intelligent",
+        "Recycled"
+      ],
+      "total": 28.497594964906003,
+      "status": "shipped"
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "name": "Alicia Oberbrunner",
+      "email": "Muhammad98@yahoo.com",
+      "phone": "(957) 498-0008 x01837",
+      "address": "7563 Western Avenue"
+    },
+    {
+      "id": 2,
+      "name": "Lena Goldner",
+      "email": "Tremayne.Beatty@yahoo.com",
+      "phone": "697-247-9054 x50588",
+      "address": "7295 Bahringer Run"
+    },
+    {
+      "id": 3,
+      "name": "Mr. Arturo Reynolds-McDermott",
+      "email": "Woodrow.Ziemann@yahoo.com",
+      "phone": "1-663-435-6341",
+      "address": "166 Rippin Knoll"
+    },
+    {
+      "id": 4,
+      "name": "Felipe Howe",
+      "email": "April.Schulist@hotmail.com",
+      "phone": "261-603-6943 x603",
+      "address": "490 Cara Divide"
+    },
+    {
+      "id": 5,
+      "name": "Edward Thiel IV",
+      "email": "Pinkie.Shanahan@gmail.com",
+      "phone": "(480) 697-5824 x9992",
+      "address": "6380 W Jackson Street"
+    },
+    {
+      "id": 6,
+      "name": "Al VonRueden",
+      "email": "Travon.Runte95@hotmail.com",
+      "phone": "(946) 503-7371 x739",
+      "address": "406 Fleta Shoal"
+    },
+    {
+      "id": 7,
+      "name": "Rogelio Goyette",
+      "email": "Jessy.Cruickshank67@yahoo.com",
+      "phone": "1-959-374-0374",
+      "address": "60206 Wehner Course"
+    },
+    {
+      "id": 8,
+      "name": "Kent Marks",
+      "email": "Frances94@gmail.com",
+      "phone": "1-866-700-6554 x3524",
+      "address": "652 Lynch Mount"
+    },
+    {
+      "id": 9,
+      "name": "Harvey O'Connell-Konopelski",
+      "email": "Destinee.Huel-Witting@yahoo.com",
+      "phone": "258.652.5002 x253",
+      "address": "39304 Edythe Shoals"
+    },
+    {
+      "id": 10,
+      "name": "Clay Gerlach III",
+      "email": "Rosie.Bauch58@gmail.com",
+      "phone": "547-336-3102 x866",
+      "address": "58232 Mohr Shoals"
+    }
+  ]
+}
